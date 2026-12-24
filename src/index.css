@@ -295,8 +295,12 @@ footer p{opacity:.85;margin-top:8px}
 .subpage-wrap{padding-top:0}
 .subpage-wrap .sec{padding-top:clamp(110px,13vw,150px)}
 
-/* Proper Multi-Column Footer */
-.site-footer{background:#4a1426;color:#fff;padding:64px clamp(20px,5vw,72px) calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);text-align:left}
+/* Proper Multi-Column Creative Footer */
+.site-footer{position:relative;overflow:hidden;background:linear-gradient(160deg,#5a182e 0%,#3a0d1b 55%,#26080f 100%);color:#fff;padding:72px clamp(20px,5vw,72px) calc(28px + env(safe-area-inset-bottom,0px));border-top:2px solid rgba(255,214,153,.4);border-radius:42px 42px 0 0;margin-top:-24px;text-align:left}
+.footer-giant{font-family:"League Gothic",sans-serif;font-size:clamp(68px,14vw,190px);line-height:.82;text-transform:uppercase;letter-spacing:-.02em;color:rgba(255,214,153,.1);text-align:center;user-select:none;pointer-events:none;margin-top:24px}
+.footer-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.footer-pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(255,214,153,.14);border:1px solid rgba(255,214,153,.35);color:#ffd699;transition:all .2s}
+.footer-pill:hover{background:#ffd699;color:#3a0d1b}
 .footer-grid{max-width:1200px;margin:0 auto 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:36px}
 .footer-brand img{height:54px;margin-bottom:12px}
 .footer-brand p{font-size:14px;line-height:1.6;opacity:.85;max-width:28em}

@@ -421,7 +421,13 @@ export default function App() {
       <div className="footer-grid">
         <div className="footer-brand">
           <img src="/DD logo.png" alt="Dates Delight" />
-          <p>Handcrafted Medjool date packs blended with real fruits, roasted nuts, and warm spices. Zero refined sugar, 100% guilt-free snacking.</p>
+          <p>Handcrafted Medjool khajur packs blended with real fruits, roasted nuts, and warm spices. Zero refined sugar, 100% guilt-free snacking.</p>
+          <div className="footer-pills">
+            {FLAVORS.map((f) => (
+              <button key={f.name} className="footer-pill" onClick={() => navigate('flavors')}>{f.name}</button>
+            ))}
+            <button className="footer-pill" onClick={() => navigate('flavors')}>+14 More</button>
+          </div>
         </div>
         <div className="footer-col">
           <h4>Explore</h4>
@@ -460,8 +466,9 @@ export default function App() {
       </div>
       <div className="footer-bottom">
         <span>&copy; 2026 Dates Delight. All rights reserved.</span>
-        <span>100% Natural &bull; Zero Refined Sugar &bull; Made in India</span>
+        <span>Guilt-Free Khajur Club &bull; Zero Refined Sugar &bull; Made in India</span>
       </div>
+      <div className="footer-giant" aria-hidden="true">DATES DELIGHT</div>
     </footer>
   );
 
