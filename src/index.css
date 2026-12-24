@@ -292,7 +292,8 @@ footer p{opacity:.85;margin-top:8px}
 .nav-links button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
 .nav-links button:hover::after,.nav-links button.on::after{transform:scaleX(1)}
 .nav-icons{display:flex;gap:12px;align-items:center}
-.subpage-wrap{padding-top:72px}
+.subpage-wrap{padding-top:0}
+.subpage-wrap .sec{padding-top:clamp(110px,13vw,150px)}
 
 /* Proper Multi-Column Footer */
 .site-footer{background:#4a1426;color:#fff;padding:64px clamp(20px,5vw,72px) calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);text-align:left}
