@@ -124,6 +124,8 @@ export default function App() {
   const [subscribed, setSubscribed] = useState(false);
   const [activeCat, setActiveCat] = useState('All');
   const [contactSent, setContactSent] = useState(false);
+  const [moodOpen, setMoodOpen] = useState(false);
+  const [moodIdx, setMoodIdx] = useState(0);
 
   const heroRef = useRef(null);
   const bgARef = useRef(null);
@@ -793,6 +795,40 @@ export default function App() {
       )}
 
       {renderFooter()}
+
+      <button
+        className="mood-fab"
+        onClick={() => {
+          setMoodIdx(Math.floor(Math.random() * ALL_FLAVORS.length));
+          setMoodOpen((o) => !o);
+        }}
+      >
+        <span>&#10024;</span> Pick My Khajur
+      </button>
+
+      {moodOpen && (
+        <div className="mood-pop" role="dialog" aria-label="Khajur Mood Picker">
+          <h4>Today&rsquo;s Khajur Match</h4>
+          <p>Not sure which of our 18 flavors to try? Here is your random match:</p>
+          <div className="mood-res">
+            <img src={ALL_FLAVORS[moodIdx].img} alt={ALL_FLAVORS[moodIdx].name} />
+            <div>
+              <b>{ALL_FLAVORS[moodIdx].name}</b>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{ALL_FLAVORS[moodIdx].tag} &bull; &#8377;299</div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button
+              className="btn"
+              style={{ flex: 1, minHeight: 38, fontSize: 13 }}
+              onClick={() => setMoodIdx(Math.floor(Math.random() * ALL_FLAVORS.length))}
+            >
+              Spin Again
+            </button>
+            {renderPackControl(`${ALL_FLAVORS[moodIdx].name} Pack`, 299, ALL_FLAVORS[moodIdx].img)}
+          </div>
+        </div>
+      )}
 
       <div className={`drawer-bg ${drawerOpen ? 'open' : ''}`} onClick={() => setDrawerOpen(false)} />
       <aside className={`drawer ${drawerOpen ? 'open' : ''}`} aria-label="Your Basket">
