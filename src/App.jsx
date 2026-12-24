@@ -112,7 +112,7 @@ const fade = (el, delay, duration, y) =>
 export default function App() {
   const [page, setPage] = useState('home');
   const [cur, setCur] = useState(0);
-  const [barVisible, setBarVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [splashUp, setSplashUp] = useState(false);
   const [splashHidden, setSplashHidden] = useState(false);
@@ -295,15 +295,20 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (page !== 'home') {
-      setBarVisible(false);
       clearTimeout(timerRef.current);
       return;
     }
     const heroObs = new IntersectionObserver(
       ([e]) => {
         seenRef.current = e.intersectionRatio > 0.35;
-        setBarVisible(!seenRef.current);
         if (seenRef.current) schedule();
         else clearTimeout(timerRef.current);
       },
@@ -336,7 +341,7 @@ export default function App() {
   const flyToCart = (el, src) => {
     if (reduce || !el) return;
     const r = el.getBoundingClientRect();
-    const targetEl = document.querySelector('.bar.show .bar-cart, .subnav .bar-cart, .hero .cart');
+    const targetEl = document.querySelector('.navbar .cart');
     if (!targetEl) return;
     const target = targetEl.getBoundingClientRect();
     const f = document.createElement('img');
@@ -480,18 +485,38 @@ export default function App() {
         />
       )}
 
+      <header className={`navbar ${scrolled || page !== 'home' ? 'scrolled' : ''}`}>
+        <button className="nav-logo" onClick={() => navigate('home')} aria-label="Dates Delight home">
+          <img src="/DD logo.png" alt="Dates Delight" />
+        </button>
+
+        <nav className="nav-links" aria-label="Main">
+          {NAV_ITEMS.map((n) => (
+            <button key={n.id} className={page === n.id ? 'on' : ''} onClick={() => navigate(n.id)}>
+              {n.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="nav-icons">
+          <button className="ic user" aria-label="Account" onClick={() => navigate('contact')}>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
+            </svg>
+          </button>
+          <button className="ic cart open-cart" aria-label={`Basket, ${totalCount} items`} onClick={() => setDrawerOpen(true)}>
+            <svg viewBox="0 0 24 24">
+              <path d="M3.5 9h17l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3zM8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4" />
+            </svg>
+            <span className="badge count">{totalCount}</span>
+          </button>
+        </div>
+      </header>
+
       {page === 'home' ? (
         <>
           <div id="top" />
-          <nav className={`bar ${barVisible ? 'show' : ''}`} id="bar" aria-label="Sections">
-            <b>Dates Delight</b>
-            {NAV_ITEMS.map((n) => (
-              <button key={n.id} onClick={() => navigate(n.id)}>{n.label}</button>
-            ))}
-            <button className="bar-cart open-cart" aria-live="polite" onClick={() => setDrawerOpen(true)}>
-              Basket: <span className="count">{totalCount}</span>
-            </button>
-          </nav>
 
           <main className="hero" id="hero" ref={heroRef}>
             <div className="bg" id="bgA" ref={bgARef} style={{ '--bc': '#C8577A' }} />
@@ -499,31 +524,6 @@ export default function App() {
             <div className="orb o1" />
             <div className="orb o2" />
             <div className="orb o3" />
-
-            <button className="logo" onClick={() => navigate('home')} aria-label="Dates Delight home">
-              <img src="/DD logo.png" alt="Dates Delight" />
-            </button>
-
-            <nav className="links" aria-label="Main">
-              {NAV_ITEMS.map((n) => (
-                <button key={n.id} onClick={() => navigate(n.id)}>{n.label}</button>
-              ))}
-            </nav>
-
-            <div className="icons">
-              <button className="ic user" aria-label="Account" onClick={() => navigate('contact')}>
-                <svg viewBox="0 0 24 24">
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
-                </svg>
-              </button>
-              <button className="ic cart open-cart" aria-label={`Basket, ${totalCount} items`} onClick={() => setDrawerOpen(true)}>
-                <svg viewBox="0 0 24 24">
-                  <path d="M3.5 9h17l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3zM8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4" />
-                </svg>
-                <span className="badge count">{totalCount}</span>
-              </button>
-            </div>
 
             <div className="stage">
               <div className="bloom" id="bloom" />
@@ -641,23 +641,7 @@ export default function App() {
           </section>
         </>
       ) : (
-        <>
-          <header className="subnav">
-            <button className="subnav-brand" onClick={() => navigate('home')}>
-              <img src="/DD logo.png" alt="Dates Delight" />
-              <span>Dates Delight</span>
-            </button>
-            <nav className="subnav-links" aria-label="Main">
-              {NAV_ITEMS.map((n) => (
-                <button key={n.id} className={page === n.id ? 'on' : ''} onClick={() => navigate(n.id)}>
-                  {n.label}
-                </button>
-              ))}
-              <button className="bar-cart open-cart" aria-live="polite" onClick={() => setDrawerOpen(true)}>
-                Basket: <span className="count">{totalCount}</span>
-              </button>
-            </nav>
-          </header>
+        <div className="subpage-wrap">
 
           {page === 'flavors' && (
             <section className="sec ruby">
@@ -798,7 +782,7 @@ export default function App() {
               </div>
             </section>
           )}
-        </>
+        </div>
       )}
 
       {renderFooter()}
