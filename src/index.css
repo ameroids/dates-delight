@@ -125,6 +125,9 @@ h3{margin:16px 0 6px;font-size:26px;font-weight:700;letter-spacing:-.01em}
 .btn{background:#fff;color:#8d3452;border-radius:99px;min-height:44px;padding:0 24px;font-weight:700;font-size:15px;transition:transform .25s ease,box-shadow .25s ease}
 .btn:hover{transform:scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .btn:disabled{opacity:.75;transform:none}
+.card-step{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#8d3452;border-radius:99px;min-height:44px;padding:0 8px;font-weight:700;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.card-step button{width:30px;height:30px;border-radius:50%;background:rgba(141,52,82,.12);color:#8d3452;display:grid;place-items:center;font-size:18px;font-weight:700;transition:background .2s}
+.card-step button:hover{background:rgba(141,52,82,.24)}
 
 /* Story & Stats */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:48px;align-items:center}

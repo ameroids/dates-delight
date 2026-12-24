@@ -362,22 +362,43 @@ export default function App() {
     });
   };
 
-  const addToCart = (n, name, price, img, srcEl, key) => {
+  const getQty = (name, price) => items.find((i) => i.id === `${name}-${price}`)?.qty || 0;
+
+  const updateQty = (name, price, delta, img, srcEl) => {
     const id = `${name}-${price}`;
     setItems((prev) => {
       const idx = prev.findIndex((i) => i.id === id);
       if (idx > -1) {
-        const next = [...prev];
-        next[idx] = { ...next[idx], qty: next[idx].qty + n };
-        return next;
+        return prev
+          .map((x, i) => (i === idx ? { ...x, qty: x.qty + delta } : x))
+          .filter((x) => x.qty > 0);
       }
-      return [...prev, { id, name, qty: n, price, img }];
+      if (delta > 0) return [...prev, { id, name, qty: delta, price, img }];
+      return prev;
     });
-    flyToCart(srcEl, img);
-    if (key !== undefined) {
-      setAddedKey(key);
-      setTimeout(() => setAddedKey(null), 900);
+    if (delta > 0 && srcEl) flyToCart(srcEl, img);
+  };
+
+  const renderPackControl = (name, price, img, label = 'Add to basket') => {
+    const q = getQty(name, price);
+    if (q === 0) {
+      return (
+        <button className="btn" onClick={(e) => updateQty(name, price, 1, img, e.currentTarget)}>
+          {label}
+        </button>
+      );
     }
+    return (
+      <div className="card-step" aria-label={`${name} quantity`}>
+        <button aria-label={`Remove one ${name}`} onClick={() => updateQty(name, price, -1, img)}>
+          &minus;
+        </button>
+        <span>{q}</span>
+        <button aria-label={`Add one more ${name}`} onClick={(e) => updateQty(name, price, 1, img, e.currentTarget)}>
+          +
+        </button>
+      </div>
+    );
   };
 
   const orderOnWhatsApp = () => {
@@ -570,13 +591,7 @@ export default function App() {
                     <p>{f.desc}</p>
                     <div className="row">
                       &#8377;299
-                      <button
-                        className="btn"
-                        disabled={addedKey === f.name}
-                        onClick={(e) => addToCart(1, `${f.name} Pack`, 299, f.img, e.currentTarget, f.name)}
-                      >
-                        {addedKey === f.name ? 'Added ✓' : 'Add to basket'}
-                      </button>
+                      {renderPackControl(`${f.name} Pack`, 299, f.img)}
                     </div>
                   </article>
                 ))}
