@@ -2228,3 +2228,14 @@ footer p {
     border-color: #fff;
     background: rgba(255, 255, 255, .16)
 }
+
+@media (max-width:820px){
+  .navbar{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  .nav-logo{height:40px}
+  .nav-links{order:3;width:100%;justify-content:center;gap:14px;font-size:13px;flex-wrap:wrap}
+  .navbar.scrolled{top:10px;width:95vw;padding:8px 14px;border-radius:24px}
+  .hero{padding-top:96px;padding-bottom:84px}
+  .hero-nav{bottom:72px}
+  .subpage-wrap .sec{padding-top:124px}
+  .mood-fab{right:14px;bottom:14px;padding:10px 14px;font-size:13px}
+}
