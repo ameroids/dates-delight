@@ -17,6 +17,10 @@ p,h1{margin:0}
 .halo-1{width:calc(640 * var(--f));height:calc(640 * var(--f));border:1px dashed rgba(255,255,255,.18);animation:spinSlow 48s linear infinite}
 .halo-2{width:calc(820 * var(--f));height:calc(820 * var(--f));border:1px solid rgba(255,255,255,.09);animation:spinSlow 72s linear infinite reverse}
 @keyframes spinSlow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.khajur-bg{position:absolute;pointer-events:none;z-index:1;opacity:.22;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28));animation:orbFloat 10s ease-in-out infinite}
+.kb-1{width:calc(210 * var(--u));left:6%;bottom:18%;transform:rotate(-18deg);animation-delay:0s}
+.kb-2{width:calc(170 * var(--u));right:8%;top:18%;transform:rotate(22deg);animation-delay:-3.5s}
+.kb-3{width:calc(130 * var(--u));left:20%;top:22%;transform:rotate(12deg);opacity:.16;animation-delay:-6.5s}
 #bgB{opacity:0}
 .logo,.links,.icons,.para,.info,.buy{position:absolute;z-index:5}
 .logo{left:calc(52 * var(--u));top:calc(20 * var(--u));width:calc(190 * var(--u));height:calc(96 * var(--u));display:flex;align-items:center}

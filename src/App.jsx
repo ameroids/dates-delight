@@ -547,6 +547,9 @@ export default function App() {
             <div className="orb o3" />
             <div className="halo halo-1" />
             <div className="halo halo-2" />
+            <img className="khajur-bg kb-1" src="/khajur.png" alt="" aria-hidden="true" />
+            <img className="khajur-bg kb-2" src="/khajur.png" alt="" aria-hidden="true" />
+            <img className="khajur-bg kb-3" src="/khajur.png" alt="" aria-hidden="true" />
 
             <div className="stage">
               <div className="bloom" id="bloom" />
