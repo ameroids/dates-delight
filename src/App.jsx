@@ -127,15 +127,6 @@ export default function App() {
   const [contactSent, setContactSent] = useState(false);
   const [moodOpen, setMoodOpen] = useState(false);
   const [moodIdx, setMoodIdx] = useState(0);
-  const [moodSpin, setMoodSpin] = useState(false);
-
-  const spinKhajur = () => {
-    setMoodSpin(true);
-    setTimeout(() => {
-      setMoodIdx(Math.floor(Math.random() * ALL_FLAVORS.length));
-      setMoodSpin(false);
-    }, 600);
-  };
 
   const heroRef = useRef(null);
   const bgARef = useRef(null);
@@ -829,22 +820,8 @@ export default function App() {
 
       {moodOpen && (
         <div className="mood-pop" role="dialog" aria-label="Khajur Mood Picker">
-          <div className="khajur-stage">
-            <svg className={`khajur-svg ${moodSpin ? 'spin' : ''}`} viewBox="0 0 80 80" fill="none" aria-hidden="true">
-              <ellipse cx="40" cy="42" rx="22" ry="30" transform="rotate(-18 40 42)" fill="url(#khajurGrad)" stroke="#ffd699" strokeWidth="2" />
-              <path d="M32 22c4 10 8 24 6 38" stroke="rgba(255,214,153,0.45)" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M44 16c2 3 5 5 8 4" stroke="#8fd19e" strokeWidth="2.5" strokeLinecap="round" />
-              <defs>
-                <linearGradient id="khajurGrad" x1="18" y1="14" x2="60" y2="70" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#8c3b1a" />
-                  <stop offset="0.55" stopColor="#5a200c" />
-                  <stop offset="1" stopColor="#2f0e04" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
           <h4>Today&rsquo;s Khajur Match</h4>
-          <p>Spin the Medjool date to discover your flavor match:</p>
+          <p>Not sure which of our 18 flavors to try? Here is your random match:</p>
           <div className="mood-res">
             <img src={ALL_FLAVORS[moodIdx].img} alt={ALL_FLAVORS[moodIdx].name} />
             <div>
@@ -855,10 +832,10 @@ export default function App() {
           <div style={{ display: 'flex', gap: 8 }}>
             <button
               className="btn"
-              style={{ flex: 1, minHeight: 40, fontSize: 13, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
-              onClick={spinKhajur}
+              style={{ flex: 1, minHeight: 38, fontSize: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+              onClick={() => setMoodIdx(Math.floor(Math.random() * ALL_FLAVORS.length))}
             >
-              <Shuffle size={14} /> {moodSpin ? 'Spinning...' : 'Spin Again'}
+              <Shuffle size={14} /> Spin Again
             </button>
             {renderPackControl(`${ALL_FLAVORS[moodIdx].name} Pack`, 299, ALL_FLAVORS[moodIdx].img)}
           </div>
