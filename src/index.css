@@ -283,7 +283,7 @@ footer p{opacity:.85;margin-top:8px}
 
 /* Unified Navbar */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:calc(18 * var(--u)) clamp(20px,4vw,64px);transition:background .35s ease,padding .35s ease,box-shadow .35s ease}
-.navbar.scrolled{background:color-mix(in srgb,var(--c),#2a0814 38%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px clamp(20px,4vw,64px);box-shadow:0 8px 28px rgba(0,0,0,.18);border-bottom:1px solid rgba(255,255,255,.14)}
+.navbar.scrolled{background:rgba(20,6,12,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:12px clamp(20px,4vw,64px);box-shadow:0 8px 28px rgba(0,0,0,.15);border-bottom:1px solid rgba(255,255,255,.16)}
 .nav-logo{display:flex;align-items:center;height:clamp(44px,calc(72 * var(--u)),80px);transition:height .35s ease}
 .navbar.scrolled .nav-logo{height:46px}
 .nav-logo img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
