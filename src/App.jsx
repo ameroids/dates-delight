@@ -485,7 +485,7 @@ export default function App() {
         />
       )}
 
-      <header className={`navbar ${scrolled || page !== 'home' ? 'scrolled' : ''}`}>
+      <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <button className="nav-logo" onClick={() => navigate('home')} aria-label="Dates Delight home">
           <img src="/DD logo.png" alt="Dates Delight" />
         </button>
