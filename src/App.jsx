@@ -685,13 +685,7 @@ export default function App() {
                       <p>{f.desc}</p>
                       <div className="row">
                         &#8377;299
-                        <button
-                          className="btn"
-                          disabled={addedKey === f.name}
-                          onClick={(e) => addToCart(1, `${f.name} Pack`, 299, f.img, e.currentTarget, f.name)}
-                        >
-                          {addedKey === f.name ? 'Added ✓' : 'Add to basket'}
-                        </button>
+                        {renderPackControl(`${f.name} Pack`, 299, f.img)}
                       </div>
                     </article>
                   ))}
@@ -761,16 +755,12 @@ export default function App() {
                   </div>
                   <div className="row">
                     <span id="total" aria-live="polite">&#8377;{boxPrice}</span>
-                    <button
-                      className="btn"
-                      disabled={addedKey === 'box'}
-                      onClick={(e) => {
-                        const boxLabel = BOX_SIZES.find((b) => b.price === boxPrice)?.label || 'Box';
-                        addToCart(1, `${FLAVORS[boxFlavor].name} (${boxLabel})`, boxPrice, FLAVORS[boxFlavor].img, e.currentTarget, 'box');
-                      }}
-                    >
-                      {addedKey === 'box' ? 'Added ✓' : 'Add my box'}
-                    </button>
+                    {renderPackControl(
+                      `${FLAVORS[boxFlavor].name} (${BOX_SIZES.find((b) => b.price === boxPrice)?.label || 'Box'})`,
+                      boxPrice,
+                      FLAVORS[boxFlavor].img,
+                      'Add my box'
+                    )}
                   </div>
                 </div>
                 <div className={`pic p${boxFlavor}`} id="preview" aria-hidden="true" />
