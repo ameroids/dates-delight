@@ -36,10 +36,10 @@ p,h1{margin:0}
 .stage{display:contents}.lower{display:contents}
 .bloom{position:absolute;width:calc(840 * var(--f));height:calc(840 * var(--f));left:calc(50% - 463 * var(--f));top:calc(50% - 425 * var(--f));border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c),#fff 32%),color-mix(in srgb,var(--c),#fff 22%) 45%,transparent 70%);filter:blur(calc(30 * var(--f)));opacity:0;pointer-events:none}
 .frame{position:absolute;left:calc(50% - 720 * var(--f));top:calc(50% - 450 * var(--f));width:calc(1440 * var(--f));height:calc(900 * var(--f));pointer-events:none}
-.w{position:absolute;font-family:"League Gothic","Arial Narrow",sans-serif;text-transform:uppercase;line-height:.78;white-space:nowrap;letter-spacing:calc(-3 * var(--f))}
-.w i{display:inline-block;font-style:normal;transform-origin:0 50%;transform:scaleX(.835)}
-.w1{left:calc(301 * var(--f));top:calc(150 * var(--f));font-size:calc(276 * var(--f));z-index:1}
-.w2{left:calc(733 * var(--f));top:calc(392 * var(--f));font-size:calc(303 * var(--f));z-index:3}
+.w{position:absolute;font-family:"Shrikhand","League Gothic",cursive;text-transform:none;line-height:.88;white-space:nowrap;letter-spacing:-.02em}
+.w i{display:inline-block;font-style:normal}
+.w1{left:calc(270 * var(--f));top:calc(165 * var(--f));font-size:calc(195 * var(--f));z-index:1}
+.w2{left:calc(695 * var(--f));top:calc(410 * var(--f));font-size:calc(210 * var(--f));z-index:3}
 .prods{position:absolute;inset:0;z-index:2}
 .bowl{position:absolute;background-repeat:no-repeat;background-position:center;background-size:contain;visibility:hidden;will-change:transform;filter:drop-shadow(0 calc(22 * var(--u)) calc(26 * var(--u)) rgba(40,10,30,.26))}
 .bowl.on{visibility:visible}
@@ -110,7 +110,7 @@ h1{font-size:max(22px,calc(32 * var(--m)))}h1 span{display:inline}
 /* Enhanced Sections */
 .sec{padding:clamp(64px,8vw,120px) clamp(20px,5vw,72px);scroll-margin-top:52px;position:relative;overflow:hidden}
 .sec>div{max-width:1200px;margin:auto;position:relative;z-index:2}
-h2{margin:0 0 28px;font:400 clamp(64px,12vw,180px)/.85 "League Gothic","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+h2{margin:0 0 28px;font:400 clamp(44px,7.5vw,108px)/.95 "Shrikhand","League Gothic",cursive;letter-spacing:-.02em}
 h3{margin:16px 0 6px;font-size:26px;font-weight:700;letter-spacing:-.01em}
 .sec p{line-height:1.65;max-width:36em;font-size:clamp(15px,1.2vw,17px)}
 .ruby{background:#C8577A}.peach{background:#d58a63}.ube{background:#9C84C8}.guava{background:#6B9E78}
@@ -303,7 +303,7 @@ footer p{opacity:.85;margin-top:8px}
 
 /* Proper Multi-Column Creative Footer */
 .site-footer{position:relative;overflow:hidden;background:linear-gradient(160deg,#5a182e 0%,#3a0d1b 55%,#26080f 100%);color:#fff;padding:72px clamp(20px,5vw,72px) calc(28px + env(safe-area-inset-bottom,0px));border-top:2px solid rgba(255,214,153,.4);border-radius:42px 42px 0 0;margin-top:-24px;text-align:left}
-.footer-giant{font-family:"League Gothic",sans-serif;font-size:clamp(68px,14vw,190px);line-height:.82;text-transform:uppercase;letter-spacing:-.02em;color:rgba(255,214,153,.1);text-align:center;user-select:none;pointer-events:none;margin-top:24px}
+.footer-giant{font-family:"Shrikhand","League Gothic",cursive;font-size:clamp(48px,10vw,140px);line-height:.9;letter-spacing:-.02em;color:rgba(255,214,153,.1);text-align:center;user-select:none;pointer-events:none;margin-top:24px}
 .footer-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .footer-pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(255,214,153,.14);border:1px solid rgba(255,214,153,.35);color:#ffd699;transition:all .2s}
 .footer-pill:hover{background:#ffd699;color:#3a0d1b}
