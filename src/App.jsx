@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Sparkles, Shuffle, MessageCircle, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { splashMarkup } from './splashMarkup';
 
 const FLAVORS = [
@@ -444,10 +445,21 @@ export default function App() {
         <div className="footer-col">
           <h4>Contact</h4>
           <ul>
-            <li>12 Orchard Lane, Mumbai</li>
-            <li><a href="tel:+917223861653">+91 72238 61653</a></li>
-            <li><a href="mailto:hello@datesdelight.in">hello@datesdelight.in</a></li>
-            <li>Mon&ndash;Sun, 9 am &ndash; 9 pm</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><MapPin size={15} /> 12 Orchard Lane, Mumbai</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Phone size={15} /> <a href="tel:+917223861653">+91 72238 61653</a></li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Mail size={15} /> <a href="mailto:hello@datesdelight.in">hello@datesdelight.in</a></li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Clock size={15} /> Mon&ndash;Sun, 9 am &ndash; 9 pm</li>
+            <li style={{ marginTop: 6 }}>
+              <a
+                href="https://wa.me/917223861653"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-pill"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}
+              >
+                <MessageCircle size={14} /> Chat on WhatsApp
+              </a>
+            </li>
           </ul>
         </div>
         <div className="footer-col">
@@ -803,7 +815,7 @@ export default function App() {
           setMoodOpen((o) => !o);
         }}
       >
-        <span>&#10024;</span> Pick My Khajur
+        <Sparkles size={18} strokeWidth={2.2} /> Pick My Khajur
       </button>
 
       {moodOpen && (
@@ -820,10 +832,10 @@ export default function App() {
           <div style={{ display: 'flex', gap: 8 }}>
             <button
               className="btn"
-              style={{ flex: 1, minHeight: 38, fontSize: 13 }}
+              style={{ flex: 1, minHeight: 38, fontSize: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
               onClick={() => setMoodIdx(Math.floor(Math.random() * ALL_FLAVORS.length))}
             >
-              Spin Again
+              <Shuffle size={14} /> Spin Again
             </button>
             {renderPackControl(`${ALL_FLAVORS[moodIdx].name} Pack`, 299, ALL_FLAVORS[moodIdx].img)}
           </div>
