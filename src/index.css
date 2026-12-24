@@ -12,6 +12,11 @@ p,h1{margin:0}
 .hero{position:relative;width:100%;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .bg{position:absolute;inset:0;background:var(--bc)}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse calc(760 * var(--f)) calc(620 * var(--f)) at calc(50% - 40 * var(--f)) calc(50% - 10 * var(--f)),color-mix(in srgb,var(--bc),#fff 16%),color-mix(in srgb,var(--bc),#fff 7%) 38%,transparent 72%)}
+.bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 35%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 35%,#000 100%);pointer-events:none}
+.halo{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%)}
+.halo-1{width:calc(640 * var(--f));height:calc(640 * var(--f));border:1px dashed rgba(255,255,255,.18);animation:spinSlow 48s linear infinite}
+.halo-2{width:calc(820 * var(--f));height:calc(820 * var(--f));border:1px solid rgba(255,255,255,.09);animation:spinSlow 72s linear infinite reverse}
+@keyframes spinSlow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 #bgB{opacity:0}
 .logo,.links,.icons,.para,.info,.buy{position:absolute;z-index:5}
 .logo{left:calc(52 * var(--u));top:calc(20 * var(--u));width:calc(190 * var(--u));height:calc(96 * var(--u));display:flex;align-items:center}
@@ -44,7 +49,7 @@ p,h1{margin:0}
 .s2{background-image:url("Apple cinnamon copy.png")}
 .s3{background-image:url("Chilli lemon Guava copy.png")}
 .para{left:calc(58 * var(--u));top:calc(156 * var(--u));width:calc(226 * var(--u));font-weight:500;font-size:clamp(11px,calc(14 * var(--u)),16px);line-height:1.33;color:var(--accent)}
-.info{right:calc(48 * var(--u));bottom:calc(68 * var(--u));width:calc(290 * var(--u))}
+.info{right:calc(48 * var(--u));bottom:calc(88 * var(--u));width:calc(290 * var(--u))}
 .back{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:32px;font-weight:500;font-size:max(11px,calc(11 * var(--u)));opacity:.92;margin:-6px 0 calc(12 * var(--u) - 6px)}
 h1{font-weight:500;font-size:clamp(20px,calc(38 * var(--u)),44px);line-height:1.13;letter-spacing:-.02em}
 h1 span{display:block}

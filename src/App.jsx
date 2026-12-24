@@ -224,7 +224,7 @@ export default function App() {
     mine.t = setTimeout(() => paint(to), 470);
     Promise.all(anims.map((a) => a.finished)).then(() => {
       if (runRef.current === mine) finish();
-    }, () => {});
+    }, () => { });
     schedule();
   };
 
@@ -266,7 +266,7 @@ export default function App() {
       if (el) a.push(fade(el, d, 420, 14));
     });
     document.documentElement.classList.remove('pre');
-    a.forEach((x) => x.finished.then(() => x.cancel(), () => {}));
+    a.forEach((x) => x.finished.then(() => x.cancel(), () => { }));
   };
 
   const leaveSplash = () => {
@@ -289,7 +289,7 @@ export default function App() {
         document.fonts.load('100px "League Gothic"'),
         document.fonts.load('500 16px Manrope'),
         document.fonts.load('40px "Kaushan Script"'),
-      ]).catch(() => {}),
+      ]).catch(() => { }),
       new Promise((r) => setTimeout(r, 1200)),
     ]).then(() => {
       readyRef.current = true;
@@ -545,6 +545,8 @@ export default function App() {
             <div className="orb o1" />
             <div className="orb o2" />
             <div className="orb o3" />
+            <div className="halo halo-1" />
+            <div className="halo halo-2" />
 
             <div className="stage">
               <div className="bloom" id="bloom" />
