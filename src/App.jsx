@@ -176,7 +176,7 @@ export default function App() {
     introRef.current = [];
     const from = curRef.current;
     const to = (curRef.current = (from + dir + 4) % 4);
-    const logoEl = document.querySelector('.hero .logo');
+    const logoEl = document.querySelector('.nav-logo');
     const u = logoEl ? logoEl.offsetWidth / (stacked.matches ? 118 : 170) : 1;
     const anims = [];
 
@@ -226,7 +226,7 @@ export default function App() {
   };
 
   const loadHero = () => {
-    const logoEl = document.querySelector('.hero .logo');
+    const logoEl = document.querySelector('.nav-logo');
     const u = logoEl ? logoEl.offsetWidth / (stacked.matches ? 118 : 170) : 1;
     const a = introRef.current;
     const slow = decay(4.6, 0.9);
