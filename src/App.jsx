@@ -71,9 +71,9 @@ const BOX_SIZES = [
 ];
 
 const REVIEWS = [
-  { quote: '"Chilli Lemon Guava is unreal — sweet dates with a tangy, spicy kick. My new 4 pm desk snack."', author: '— Priya M., Mumbai' },
-  { quote: '"Finally a snack with zero refined sugar that actually tastes like real mango and pomegranate."', author: '— Aarav K., Bengaluru' },
-  { quote: '"Apple Cinnamon feels like dessert without the crash. I keep a pack in my gym bag every day."', author: '— Sana R., Delhi' },
+  { quote: '"Top-tier quality — the dates are fresh, soft, plump, and naturally sweet. Easily the best khajoor spot in Indore."', author: '— Verified Customer • Justdial (5.0 ★)' },
+  { quote: '"Love the wide array of unique infused flavors. They taste rich and satisfying rather than artificial."', author: '— Verified Buyer • Al Simaar Agencies' },
+  { quote: '"A great healthy alternative for sweet tooth cravings, daily snacking, and festive gifting."', author: '— Local Guide • Saify Nagar, Indore' },
 ];
 
 const FAQS = [
@@ -445,10 +445,10 @@ export default function App() {
         <div className="footer-col">
           <h4>Contact</h4>
           <ul>
-            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><MapPin size={15} /> 12 Orchard Lane, Mumbai</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><MapPin size={15} /> 230, Veer Savarkar Market, Saify Nagar, Indore, MP 452014</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Phone size={15} /> <a href="tel:+917223861653">+91 72238 61653</a></li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Mail size={15} /> <a href="mailto:hello@datesdelight.in">hello@datesdelight.in</a></li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Clock size={15} /> Mon&ndash;Sun, 9 am &ndash; 9 pm</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Clock size={15} /> Mon&ndash;Sun, 10 am &ndash; 9 pm</li>
             <li style={{ marginTop: 6 }}>
               <a
                 href="https://wa.me/917223861653"
@@ -480,7 +480,17 @@ export default function App() {
       </div>
       <div className="footer-bottom">
         <span>&copy; 2026 Dates Delight. All rights reserved.</span>
-        <span>Guilt-Free Khajur Club &bull; Zero Refined Sugar &bull; Made in India</span>
+        <span>
+          Developed by{' '}
+          <a
+            href={`https://wa.me/72223861653?text=${encodeURIComponent('Hello Ameroids Tech Studio! I visited the Dates Delight website and would like to connect with you.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: '#ffd699', fontWeight: 700, textDecoration: 'underline' }}
+          >
+            Ameroids Tech Studio
+          </a>
+        </span>
       </div>
       <div className="footer-giant" aria-hidden="true">DATES DELIGHT</div>
     </footer>
@@ -704,8 +714,8 @@ export default function App() {
               <div className="two reveal in">
                 <div>
                   <h2>About us</h2>
-                  <p>Dates Delight began with a simple idea: a quick snack should still taste like real fruit. We blend handpicked Medjool dates with vibrant fruits, nuts, and warm spices, sealing every pack fresh.</p>
-                  <p>With 18 crafted flavors across fruity, spiced, and nutty blends, there is a Dates Delight pack for every craving &mdash; whether at your desk, post-workout, or on the go.</p>
+                  <p>Based in Saify Nagar, Indore, Dates Delight is a specialty retail store and supplier dedicated to premium imported dates (khajoor), value-added date packs, and gourmet dry fruits.</p>
+                  <p>From Veer Savarkar Market to doorsteps across India, we blend handpicked Medjool dates with real fruits, nuts, and warm spices across 18 bold flavors &mdash; with zero refined sugar.</p>
                   <div className="stats">
                     <div className="stat"><b>100%</b><span>Natural Fruit</span></div>
                     <div className="stat"><b>0g</b><span>Refined Sugar</span></div>
@@ -780,10 +790,10 @@ export default function App() {
                 <p>Have a question about bulk orders, gifting boxes, or our 18 flavors? Reach out anytime.</p>
                 <div className="contact-wrap">
                   <dl className="visit-grid" style={{ marginTop: 0 }}>
-                    <div className="vcard"><dt>Address</dt><dd>12 Orchard Lane, Mumbai</dd></div>
+                    <div className="vcard"><dt>Store Address</dt><dd>230, Veer Savarkar Market, Saifee Nagar Main Road, Saify Nagar, Indore, MP 452014</dd></div>
+                    <div className="vcard"><dt>Landmark</dt><dd>Near Manik Bagh Road, Saify Nagar</dd></div>
                     <div className="vcard"><dt>WhatsApp / Phone</dt><dd>+91 72238 61653</dd></div>
-                    <div className="vcard"><dt>Email</dt><dd>hello@datesdelight.in</dd></div>
-                    <div className="vcard"><dt>Hours</dt><dd>Mon&ndash;Sun, 9 am &ndash; 9 pm</dd></div>
+                    <div className="vcard"><dt>Hours</dt><dd>Mon&ndash;Sun, 10 am &ndash; 9 pm</dd></div>
                   </dl>
                   <form
                     className="c-form"
